@@ -73,7 +73,4 @@ data class Installment(
 class Session {
     @Volatile var user: User? = null
 }
-enum class AuditAction {
-    USER_CREATED, LOGIN_SUCCESS, LOGIN_FAILED, PIN_RESET, RECOVERY_FAILED,
-    CLIENT_CREATED, LOAN_CREATED,
-}
+e

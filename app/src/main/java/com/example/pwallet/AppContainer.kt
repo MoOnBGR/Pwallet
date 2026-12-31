@@ -2,7 +2,6 @@ package com.example.pwallet
 
 import android.content.Context
 import com.example.pwallet.data.local.AppDatabase
-import com.example.pwallet.data.repository.AuditLoggerImpl
 import com.example.pwallet.data.repository.ClientRepositoryImpl
 import com.example.pwallet.data.repository.UserRepositoryImpl
 import com.example.pwallet.domain.model.Session

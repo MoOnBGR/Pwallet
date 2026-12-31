@@ -40,13 +40,6 @@ fun RegisterScreen(
                 error = errors[RegisterField.FULL_NAME],
                 capitalization = KeyboardCapitalization.Words,
             )
-            AuthField(
-                label = "Celular",
-                value = form.phone,
-                onValueChange = { onChange(form.copy(phone = it)) },
-                error = errors[RegisterField.PHONE],
-                keyboardType = KeyboardType.Phone,
-            )
 
             Text(
                 "Tu PIN",
@@ -97,12 +90,6 @@ fun RegisterScreen(
                 "Elige una respuesta que solo tú sepas: con ella se puede restablecer tu PIN.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            CurrencySelector(
-                selected = form.currency,
-                error = errors[RegisterField.CURRENCY],
-                onSelect = { onChange(form.copy(currency = it)) },
             )
 
             PrimaryButton("Crear usuario", state.isBusy, onSubmit)
