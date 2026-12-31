@@ -1,9 +1,6 @@
 package com.example.pwallet.domain.repository
 
-import com.example.pwallet.domain.model.AuditAction
 import com.example.pwallet.domain.model.Client
-import com.example.pwallet.domain.model.Installment
-import com.example.pwallet.domain.model.Loan
 import com.example.pwallet.domain.model.User
 import com.example.pwallet.domain.security.HashedPassword
 
@@ -25,11 +22,3 @@ interface UserRepository {
     suspend fun resetPin(userId: String, pin: HashedPassword, now: Long)
 }
 
-interface ClientRepository {
-
-    suspend fun createClientWithLoan(client: Client, loan: Loan, installments: List<Installment>)
-}
-
-interface AuditLogger {
-    suspend fun log(action: AuditAction, userId: String?, details: String? = null)
-}

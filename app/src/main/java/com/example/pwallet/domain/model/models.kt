@@ -11,9 +11,6 @@ enum class Currency(val code: String, val symbol: String, val label: String) {
 data class User(
     val id: String,
     val fullName: String,
-    val phone: String,
-    val currency: Currency,
-    val businessName: String,
 )
 
 enum class PaymentFrequency {
@@ -26,9 +23,6 @@ enum class PaymentFrequency {
     }
 }
 
-enum class LoanStatus { ACTIVE, CLOSED }
-
-enum class CloseReason { PAID, INCOMPLETE }
 
 data class Client(
     val id: String,
@@ -44,33 +38,7 @@ data class Client(
     val fullName: String get() = "$firstName $lastName1 $lastName2"
 }
 
-data class Loan(
-    val id: String,
-    val clientId: String,
-    val principal: Long,
-    val interestRateBps: Int,
-    val interestAmount: Long,
-    val totalAmount: Long,
-    val installmentsCount: Int,
-    val frequency: PaymentFrequency,
-    val loanDate: LocalDate,
-    val firstDueDate: LocalDate,
-    val collateral: String?,
-    val status: LoanStatus,
-    val createdAt: Long,
-)
-
-data class Installment(
-    val id: String,
-    val loanId: String,
-    val number: Int,
-    val dueDate: LocalDate,
-    val amountDue: Long,
-    val amountPaid: Long,
-)
-
 
 class Session {
     @Volatile var user: User? = null
 }
-e

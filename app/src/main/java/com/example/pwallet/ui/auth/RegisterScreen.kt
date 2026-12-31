@@ -41,35 +41,15 @@ fun RegisterScreen(
                 capitalization = KeyboardCapitalization.Words,
             )
 
-            Text(
-                "Tu PIN",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            AuthField(
-                label = "PIN de ${PinPolicy.LENGTH} dígitos",
-                value = form.pin,
-                onValueChange = { onChange(form.copy(pin = PinPolicy.keep(it))) },
-                error = errors[RegisterField.PIN],
-                isPassword = true,
-                keyboardType = KeyboardType.NumberPassword,
-            )
-            AuthField(
-                label = "Confirmar PIN",
-                value = form.confirmPin,
-                onValueChange = { onChange(form.copy(confirmPin = PinPolicy.keep(it))) },
-                error = errors[RegisterField.CONFIRM_PIN],
-                isPassword = true,
-                keyboardType = KeyboardType.NumberPassword,
-            )
+            SectionTitle("Tu PIN")
+            PinField("PIN de ${PinPolicy.LENGTH} dígitos", form.pin, errors[RegisterField.PIN]) {
+                onChange(form.copy(pin = it))
+            }
+            PinField("Confirmar PIN", form.confirmPin, errors[RegisterField.CONFIRM_PIN]) {
+                onChange(form.copy(confirmPin = it))
+            }
 
-            Text(
-                "Pregunta de seguridad (para recuperar tu PIN)",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
-            )
+            SectionTitle("Pregunta de seguridad (para recuperar tu PIN)")
             AuthField(
                 label = "Tu pregunta",
                 value = form.question,

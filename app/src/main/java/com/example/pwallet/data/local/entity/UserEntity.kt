@@ -2,15 +2,12 @@ package com.example.pwallet.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.example.pwallet.domain.model.Currency
+
 
 @Entity(tableName = "users")
 data class UserEntity(
     @PrimaryKey val id: String,
     val fullName: String,
-    val phone: String,
-    val currency: Currency,
-    val businessName: String,
     val pinHash: String,
     val pinSalt: String,
     val pinIterations: Int,

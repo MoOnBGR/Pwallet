@@ -22,9 +22,6 @@ class UserRepositoryImpl(private val dao: UserDao) : UserRepository {
             UserEntity(
                 id = user.id,
                 fullName = user.fullName,
-                phone = user.phone,
-                currency = user.currency,
-                businessName = user.businessName,
                 pinHash = pin.hash,
                 pinSalt = pin.salt,
                 pinIterations = pin.iterations,
@@ -33,14 +30,14 @@ class UserRepositoryImpl(private val dao: UserDao) : UserRepository {
                 answerSalt = answer.salt,
                 answerIterations = answer.iterations,
                 createdAt = now,
-                updatedAt = now,
+                updatedAt = now
             )
         )
     }
 
     override suspend fun findCredentials(): StoredCredentials? = dao.findOnly()?.let { e ->
         StoredCredentials(
-            user = User(e.id, e.fullName, e.phone, e.currency, e.businessName),
+            user = User(e.id, e.fullName),
             pin = HashedPassword(e.pinHash, e.pinSalt, e.pinIterations),
             securityQuestion = e.securityQuestion,
             answer = HashedPassword(e.answerHash, e.answerSalt, e.answerIterations),

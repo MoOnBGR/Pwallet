@@ -47,7 +47,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.pwallet.domain.model.Currency
+import com.example.pwallet.domain.security.PinPolicy
 import com.example.pwallet.ui.theme.Cream
 import com.example.pwallet.ui.theme.Forest
 import com.example.pwallet.ui.theme.Ink
@@ -164,35 +164,15 @@ fun PrimaryButton(text: String, busy: Boolean, onClick: () -> Unit) {
 fun FormError(text: String) {
     Text(text, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
 }
-
+@Composable
+fun SectionTitle(text: String) {
+    Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.primary)
+}
 
 @Composable
-fun CurrencySelector(selected: Currency?, error: String?, onSelect: (Currency) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("Moneda", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Currency.entries.forEach { currency ->
-                val isSelected = currency == selected
-                val shape = RoundedCornerShape(16.dp)
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(shape)
-                        .background(if (isSelected) MaterialTheme.colorScheme.secondary else Color.Transparent)
-                        .border(
-                            width = if (isSelected) 2.dp else 1.dp,
-                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                            shape = shape,
-                        )
-                        .clickable { onSelect(currency) }
-                        .padding(vertical = 12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(currency.symbol, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Text(currency.label, style = MaterialTheme.typography.bodySmall)
-                }
-            }
-        }
-        if (error != null) FormError(error)
-    }
+fun PinField(label: String, value: String, error: String?, onChange: (String) -> Unit) {
+    AuthField(label, value, { onChange(PinPolicy.keep(it)) }, error,
+        keyboardType = KeyboardType.NumberPassword, isPassword = true)
 }
+

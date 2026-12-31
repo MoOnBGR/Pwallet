@@ -1,5 +1,6 @@
 package com.example.pwallet.ui.menu
 
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -27,7 +28,7 @@ import com.example.pwallet.ui.theme.Ink
 import com.example.pwallet.ui.theme.Mint
 import com.example.pwallet.ui.theme.Teal
 
-enum class MainTab { HOME, AGENDA }
+enum class MainTab { HOME, AGENDA, CLIENTS }
 
 @Composable
 fun BottomMenu(
@@ -48,6 +49,9 @@ fun BottomMenu(
         MenuButton(Icons.Filled.Home, "Inicio", selected = selected == MainTab.HOME) { onSelect(MainTab.HOME) }
         MenuButton(Icons.Filled.Add, "Nuevo cliente", isAction = true) { onAdd() }
         MenuButton(Icons.Filled.DateRange, "Agenda", selected = selected == MainTab.AGENDA) { onSelect(MainTab.AGENDA) }
+        MenuButton(Icons.AutoMirrored.Filled.List, "Libreta", selected = selected == MainTab.CLIENTS) {
+            onSelect(MainTab.CLIENTS)
+        }
     }
 }
 

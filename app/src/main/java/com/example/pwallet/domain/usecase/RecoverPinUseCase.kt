@@ -1,7 +1,5 @@
 package com.example.pwallet.domain.usecase
 
-import com.example.pwallet.domain.model.AuditAction
-import com.example.pwallet.domain.repository.AuditLogger
 import com.example.pwallet.domain.repository.UserRepository
 import com.example.pwallet.domain.security.PasswordHasher
 import com.example.pwallet.domain.security.PinPolicy
@@ -22,7 +20,6 @@ sealed interface RecoverResult {
 class RecoverPinUseCase(
     private val users: UserRepository,
     private val hasher: PasswordHasher,
-    private val audit: AuditLogger,
     private val limiter: AttemptLimiter,
 ) {
     suspend fun question(): String? = users.findCredentials()?.securityQuestion
@@ -42,7 +39,6 @@ class RecoverPinUseCase(
             return RecoverResult.Verified
         }
 
-        audit.log(AuditAction.RECOVERY_FAILED, stored.user.id)
         val attemptsLeft = limiter.onFailure(stored)
         return if (attemptsLeft == null) RecoverResult.Locked(AttemptLimiter.LOCK_MILLIS)
         else RecoverResult.WrongAnswer(attemptsLeft)
@@ -68,7 +64,6 @@ class RecoverPinUseCase(
         val newPinHash = withContext(Dispatchers.Default) { hasher.hash(newPin) }
         users.resetPin(stored.user.id, newPinHash, now)
         limiter.onSuccess(stored)
-        audit.log(AuditAction.PIN_RESET, stored.user.id)
         return RecoverResult.PinChanged
     }
 }
